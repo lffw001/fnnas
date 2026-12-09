@@ -1,27 +1,25 @@
 # Directory Description
 
-View Chinese description | [查看中文说明](README.cn.md)
+[English Instructions](README.md) | [中文说明](README.cn.md)
 
-In the related directories, some files needed for compiling OpenWrt are stored.
+The relevant directories contain files required for building FnNAS.
 
-## openwrt-files
+## fnnas-files
 
-The files stored here are related files needed when packaging OpenWrt. Among them, the files under the `common-files` directory are general files, the files under the `platform-files` directory are files for each platform, and the files under the `different-files` directory are differential files for different devices.
+This directory contains files used during FnNAS packaging. The `common-files` directory holds common files, the `platform-files` directory holds platform-specific files, and the `different-files` directory holds device-specific differential files.
 
-- System files needed will be automatically downloaded from the [ophub/amlogic-s9xxx-armbian](https://github.com/ophub/amlogic-s9xxx-armbian/tree/main/build-armbian/armbian-files) repository to the `platform-files` and `different-files` directories.
+- Required system files are automatically downloaded from the [ophub/amlogic-s9xxx-armbian](https://github.com/ophub/amlogic-s9xxx-armbian/tree/main/build-armbian/armbian-files) repository into the `platform-files` and `different-files` directories.
 
-- The firmware needed will be automatically downloaded from the [ophub/firmware](https://github.com/ophub/firmware) repository to the `common-files/lib/firmware` directory.
-
-- The necessary installation/update scripts will be automatically downloaded from the [ophub/luci-app-amlogic](https://github.com/ophub/luci-app-amlogic) repository to the `common-files/usr/sbin` directory.
+- Required firmware is automatically downloaded from the [ophub/firmware](https://github.com/ophub/firmware) repository into the `common-files/usr/lib/firmware` directory.
 
 ## kernel
 
-Create a folder corresponding to the version number under the `kernel` directory, such as `stable/5.10.125`. Multiple kernels create directories in sequence and put the corresponding kernel files into them. Kernel files can be downloaded from the [kernel](https://github.com/ophub/kernel) repository, or you can [customize the compilation](https://github.com/ophub/amlogic-s9xxx-armbian/tree/main/compile-kernel). If the kernel files are not manually downloaded and stored, the script will automatically download from the kernel repository during compilation.
+Create kernel file storage directories under the `kernel` directory, such as `6.12.41/6.12.41-amlogic`. For multiple kernels, create corresponding directories sequentially and place the respective kernel files in them. Kernel files can be downloaded from the [kernel_fnnas](https://github.com/ophub/fnnas/releases/tag/kernel_fnnas) repository, or you can compile them yourself by referring to the kernel compilation instructions on the homepage. If kernel files are not downloaded manually, the build script will automatically download them from the kernel repository during compilation.
 
 ## u-boot
 
-System boot files, according to different versions of the kernel, will be automated by installation/update and other related scripts when needed. The necessary u-boot will be automatically downloaded from the [ophub/u-boot](https://github.com/ophub/u-boot) repository to the `u-boot` directory.
+System bootloader files. Depending on the kernel version, these are handled automatically by installation/update scripts when needed. Required u-boot files are automatically downloaded from the [ophub/u-boot](https://github.com/ophub/u-boot) repository into the `u-boot` directory.
 
 ## scripts
 
-When executing `remake`, the required dependency packages for the current server environment will be installed automatically. Other script files are used to assist with compiling or building the OpenWrt system.
+Dependency packages required for the current server environment are automatically installed when executing `renas` and `remake`. Other script files are used to assist in compiling or building the FnNAS system.

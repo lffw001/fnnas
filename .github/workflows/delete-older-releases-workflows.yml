@@ -20,7 +20,7 @@ on:
         default: true
         type: boolean
       prerelease_option:
-        description: "Whether to differentiate pre-release."
+        description: "Filter by pre-release status."
         required: false
         default: "all"
         type: choice
@@ -50,7 +50,7 @@ on:
       releases_keep_keyword:
         description: "Keyword of the keep releases."
         required: false
-        default: "v0/_save_/kernel_"
+        default: "v0/fnnas"
       delete_workflows:
         description: "Delete workflows records?"
         required: true
@@ -90,14 +90,17 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04-arm
-    if: ${{ github.event.repository.owner.id }} == ${{ github.event.sender.id }}
+    runs-on: ubuntu-26.04-arm
+    if: ${{ github.event.repository.owner.id == github.event.sender.id }}
+    permissions:
+      contents: write
+      actions: write
 
     steps:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Initialization environment
+      - name: Initialize the environment
         id: init
         env:
           DEBIAN_FRONTEND: noninteractive
